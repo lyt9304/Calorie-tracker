@@ -1,7 +1,6 @@
 import { Record } from '../models/Record.js'
 import type { MealType, FoodItem, DailyResponse, RecordDocument } from '../types/index.js'
 
-const MEAL_TYPES: MealType[] = ['breakfast', 'lunch', 'dinner', 'snack']
 
 export async function getDailyRecords(date: string): Promise<DailyResponse> {
   const records = await Record.find({ date }).sort({ createdAt: 1 }).lean()

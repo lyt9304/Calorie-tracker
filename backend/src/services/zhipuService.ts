@@ -20,8 +20,17 @@ const SYSTEM_PROMPT = `你是一个专业的营养师助手。请分析用户提
 5. weight 和 calories 必须是整数`
 
 function parseResponse(text: string): FoodItem[] {
-  const match = text.match(/\{[\s\S]*\}/)
-  if (!match) throw new Error('AI 返回格式异常，无法解析 JSON')
+  // 找第一个顶层 JSON 对象（非贪婪逐字符匹配），避免贪婪正则跨越多个对象
+  const start = text.indexOf('{')
+  if (start === -1) throw new Error('AI 返回格式异常，无法解析 JSON')
+  let depth = 0
+  let end = -1
+  for (let i = start; i < text.length; i++) {
+    if (text[i] === '{') depth++
+    else if (text[i] === '}') { depth--; if (depth === 0) { end = i; break } }
+  }
+  if (end === -1) throw new Error('AI 返回格式异常，无法解析 JSON')
+  const match = [text.slice(start, end + 1)]
 
   const parsed = JSON.parse(match[0]) as { foods?: unknown[] }
 

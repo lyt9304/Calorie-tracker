@@ -19,3 +19,12 @@ async function start(): Promise<void> {
 }
 
 start()
+
+async function shutdown(signal: string): Promise<void> {
+  console.log(`\n${signal} received, shutting down…`)
+  await mongoose.disconnect()
+  process.exit(0)
+}
+
+process.once('SIGTERM', () => shutdown('SIGTERM'))
+process.once('SIGINT', () => shutdown('SIGINT'))

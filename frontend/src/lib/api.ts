@@ -25,8 +25,8 @@ export async function analyzeImage(file: File): Promise<AnalyzeResult> {
 }
 
 /** 获取某天的记录 */
-export async function getDailyRecords(date: string): Promise<DailyResponse> {
-  return request<DailyResponse>(`/api/records?date=${date}`)
+export async function getDailyRecords(date: string, signal?: AbortSignal): Promise<DailyResponse> {
+  return request<DailyResponse>(`/api/records?date=${date}`, { signal })
 }
 
 /** 保存一条记录 */
